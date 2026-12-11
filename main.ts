@@ -16,7 +16,9 @@ if (line.includes("\n") || line.includes("\r")) {
   throw new Error("entry line must be a single line");
 }
 
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
+// Treat an empty MAKEFUN_OUTPUT_DIR the same as unset, so a stray
+// `MAKEFUN_OUTPUT_DIR=` in the harness still lands in /output.
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
 mkdirSync(outputDir, { recursive: true });
 writeFileSync(join(outputDir, "entry.txt"), line, "utf8");
 console.log(line);
